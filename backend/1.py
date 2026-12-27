@@ -7,9 +7,10 @@ import json
 import chromadb
 import uuid
 import utill
+import os
 
-llm_model="gpt-4.1-mini";
-api_key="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"
+llm_model=os.getenv("gpt-4.1-mini");
+api_key=os.getenv("openai_api_key")
 openai_client=openai.OpenAI(api_key=api_key)
 api=FastAPI();
 
