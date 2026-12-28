@@ -66,6 +66,15 @@ class askChat(BaseModel):
     experience:str
     country:str
 
+class interviewResponse(BaseModel):
+    technology:str
+    experience:str
+    reply:str
+    interview_rating:str
+    overall_rating:str
+
+openai_llm= openai_llm.with_structured_output(interviewResponse)
+
 @app.post("/lang")
 def getChat(req:askChat):
     prompt=PromptTemplate.from_template(prompt_msg)
